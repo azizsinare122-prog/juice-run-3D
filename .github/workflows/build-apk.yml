@@ -23,7 +23,7 @@ jobs:
         run: |
           mkdir -p www
           test -s www/index.html
-          curl --fail --location --retry 3 --output www/three.min.js https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js
+          curl --fail --location --retry 3 --output www/three.min.js https://cloudflare.com
           test -s www/three.min.js
       - name: Installer les dépendances
         run: npm install
@@ -35,10 +35,11 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           import xml.etree.ElementTree as ET
+          ET.register_namespace('android', 'http://android.com')
           p = Path('android/app/src/main/AndroidManifest.xml')
           tree = ET.parse(p)
           root = tree.getroot()
-          ns = '{http://schemas.android.com/apk/res/android}'
+          ns = '{http://android.com}'
           activity = root.find('application/activity')
           if activity is None:
               raise SystemExit('Activité Android introuvable')
