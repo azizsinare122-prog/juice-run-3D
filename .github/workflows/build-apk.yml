@@ -51,6 +51,7 @@ jobs:
           PY
       - name: Installer l'icône de l'application
         run: |
+          sudo apt-get update && sudo apt-get install -y imagemagick
           test -s icon.png
           RES=android/app/src/main/res
           rm -rf "$RES/mipmap-anydpi-v26"
@@ -70,3 +71,4 @@ jobs:
           name: Juice-Run-3D-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+          
