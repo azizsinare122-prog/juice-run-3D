@@ -1,0 +1,6 @@
+{
+  "appId": "com.juicerun.game",
+  "appName": "Juice Run 3D",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
